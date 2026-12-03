@@ -50,7 +50,7 @@ publication_types = {
     "preprint": "Preprint",
 }
 type_order = {kind: i for i, kind in enumerate(publication_types)}
-sequenced_key = re.compile(r"^[jc]\d{4}_(\d+)(?:_|$)")
+sequenced_key = re.compile(r"^[jc]\d{4}[-_](\d+)(?:[-_]|$)")
 
 resource_links = (
     ("preprint", "Preprint", "bi-journal-text"),
@@ -115,7 +115,7 @@ for key, item in publications.items():
     raw_year = str(item.get("year") or "").strip()
     year = int(raw_year) if raw_year.isdecimal() else None
     kind = (item.get("flag") or "").strip().lower()
-    match = sequenced_key.match(key)
+    match = sequenced_key.match(key) if kind in ("journal", "conference") else None
     sequence = int(match[1]) if match else -1
     by_year[year].append((kind, sequence, item))
 

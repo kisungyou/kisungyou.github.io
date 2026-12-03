@@ -1,4 +1,6 @@
-# flags: {journal, conference, preprint}
+# flags: {journal, conference, technical, preprint}
+# Journal and conference keys use a sequence number after the year, such as
+# j2026_4_paper or c2026_2_paper. Higher numbers appear first within each type.
 #
 # Image Ratio 
 #   Ratio   : use 3:2 = width:height  
@@ -68,7 +70,7 @@ topological_latent_embedding:
 # ---------------------------------------------------------------
 # conference
 # ---------------------------------------------------------------
-c2022_network_distance_based_on_laplacian_flows:
+c2022_1_network_distance_based_on_laplacian_flows:
   title: "Network Distance Based on Laplacian Flows on Graphs"
   authors:
     - Dianbin Bao
@@ -81,7 +83,7 @@ c2022_network_distance_based_on_laplacian_flows:
   venue: IEEE International Conference on Big Data (Big Data)
   published_url: https://doi.org/10.1109/BigData55660.2022.10020500
   
-c2023_on_the_spherical_laplace_distribution:
+c2023_1_on_the_spherical_laplace_distribution:
   title: "On the Spherical Laplace Distribution"
   authors: 
     - me
@@ -92,7 +94,7 @@ c2023_on_the_spherical_laplace_distribution:
   venue: International Conference on Information Fusion (FUSION)
   published_url: http://dx.doi.org/10.23919/FUSION52260.2023.10224108
   
-c2024_human_algorithmic_interaction:
+c2024_1_human_algorithmic_interaction:
   title: "Human-Algorithmic Interaction Using a Large Language Model-Augmented Artificial Intelligence Clinical Decision Support System"
   authors:
     - Niroop Rajashekar
@@ -116,7 +118,7 @@ c2024_human_algorithmic_interaction:
   venue: CHI Conference on Human Factors in Computing Systems
   published_url: https://doi.org/10.1145/3613904.3642024
 
-c2023_assessing_the_usability_of_gutgpt:
+c2023_2_assessing_the_usability_of_gutgpt:
   title: "Assessing the Usability of GutGPT: A Simulation Study of an AI Clinical Decision Support System for Gastrointestinal Bleeding Risk"
   authors:
     - Colleen Chan
@@ -153,7 +155,7 @@ j2025_1_wasserstein_median:
   venue: Journal of Computational and Graphical Statistics
   published_url: https://doi.org/10.1080/10618600.2024.2374580
 
-j2016_vision_based_detection:
+j2016_1_vision_based_detection:
   title: "Vision-based detection of loosened bolts using the Hough transform and support vector machines"
   authors:
     - Young-Jin Cha
@@ -166,7 +168,7 @@ j2016_vision_based_detection:
   github:
   flag: journal
   
-j2019_volume_change:
+j2019_1_volume_change:
   title: "Volume change pattern of decompression of mandibular odontogenic keratocyst"
   authors:
     - Jin Hoo Park
@@ -181,7 +183,7 @@ j2019_volume_change:
   github: 
   flag: journal
   
-j2020_data_transforming_augmentation:
+j2020_1_data_transforming_augmentation:
   title: "Data transforming augmentation for heteroscedastic models"
   authors:
     - Hyungsuk Tak
@@ -196,7 +198,7 @@ j2020_data_transforming_augmentation:
   github: 
   flag: journal
   
-j2021_revisiting_riemannian_geometry:
+j2021_1_revisiting_riemannian_geometry:
   title: "Re-visiting Riemannian geometry of symmetric positive definite matrices for the analysis of functional connectivity"
   authors:
     - me
@@ -208,7 +210,7 @@ j2021_revisiting_riemannian_geometry:
   github: https://github.com/kisungyou/papers/tree/master/01_SPDtoolbox
   flag: journal
 
-j2022_spherical:
+j2022_1_spherical:
   title: "Parameter estimation and model-based clustering with spherical normal distribution on the unit hypersphere"
   authors:
     - me
@@ -220,7 +222,7 @@ j2022_spherical:
   github: https://kisungyou.com/Riemann
   flag: journal
   
-j2022_Rdimtools:
+j2022_2_Rdimtools:
   title: "Rdimtools: An R package for Dimension Reduction and Intrinsic Dimension Estimation"
   authors: 
     - me
@@ -232,7 +234,7 @@ j2022_Rdimtools:
   github: https://github.com/kisungyou/Rdimtools
   venue: Software Impacts
   
-j2022_learning_subspaces_of_different_dimensions:
+j2022_3_learning_subspaces_of_different_dimensions:
   title: " Learning Subspaces of Different Dimensions"
   authors:
     - Brian St. Thomas
@@ -247,7 +249,7 @@ j2022_learning_subspaces_of_different_dimensions:
   github: https://kisungyou.com/T4cluster
   flag: journal  
   
-j2022_functional_connectivity_correlation:
+j2022_4_functional_connectivity_correlation:
   title: "Geometric learning of functional brain network on the correlation manifold"
   authors: 
     - me
@@ -258,7 +260,7 @@ j2022_functional_connectivity_correlation:
   github: https://github.com/kisungyou/papers/tree/master/02_CORRbox
   flag: journal
   
-j2023_single_cell_inflammatory:
+j2023_1_single_cell_inflammatory:
   title: "Single-cell analysis reveals inflammatory interactions driving macular degeneration"
   authors: 
     - Manik Kuchroo
@@ -291,7 +293,7 @@ j2023_single_cell_inflammatory:
   venue: Nature Communications
   flag: journal
 
-j2023_evaluating_chatgpt:
+j2023_2_evaluating_chatgpt:
   title: "Evaluating ChatGPT in Medical Contexts: The Imperative to Guard Against Hallucinations and Partial Accuracies"
   authors: 
     - Mauro Giuffrè
@@ -304,7 +306,7 @@ j2023_evaluating_chatgpt:
   github:
   venue: Clinical Gastroenterology and Hepatology
 
-j2024_systematic_review:
+j2024_1_systematic_review:
   title: "Systematic review: The use of large language models as medical chatbots in digestive diseases"
   authors:
     - Mauro Giuffrè
@@ -321,7 +323,7 @@ j2024_systematic_review:
   github:
   venue: Alimentary Pharmacology & Therapeutics
   
-j2024_bayesian_optimal_twosample:
+j2024_2_bayesian_optimal_twosample:
   title: "Bayesian Optimal Two-sample Tests for High-dimensional Gaussian Populations"
   authors: 
     - Kyoungjae Lee
@@ -333,7 +335,7 @@ j2024_bayesian_optimal_twosample:
   published_url: https://doi.org/10.1214/23-BA1373
   flag: journal
   
-j2024_adaoption_hospitalist:
+j2024_3_adaoption_hospitalist:
   title: "Adoption of a gastroenterology hospitalist model and the impact on inpatient endoscopic practice volume: a controlled interrupted time-series analysis"
   authors:
     - Dennis Shung
@@ -348,7 +350,7 @@ j2024_adaoption_hospitalist:
   published_url: https://doi.org/10.1016/j.igie.2024.04.008
   flag: journal
 
-j2024_detection_gi_bleeding:
+j2024_4_detection_gi_bleeding:
   title: "Detection of Gastrointestinal Bleeding with Large Language Models to Aid Quality Improvement and Appropriate Reimbursement"
   authors:
     - Neil Zheng
@@ -367,7 +369,7 @@ j2024_detection_gi_bleeding:
   published_url: https://doi.org/10.1053/j.gastro.2024.09.014
   preprint: 
   
-j2024_predicting_response:
+j2024_5_predicting_response:
   title: "Predicting response to non-selective beta-blockers with liver–spleen stiffness and heart rate in patients with liver cirrhosis and high-risk varices"
   authors:
     - Mauro Giuffrè
@@ -384,7 +386,7 @@ j2024_predicting_response:
   venue: Hepatology International
   published_url: https://doi.org/10.1007/s12072-024-10649-7
   
-j2024_optimizing_llm:
+j2024_6_optimizing_llm:
   title: "Optimizing large language models in digestive disease: strategies and challenges to improve clinical outcomes"
   authors:
     - Mauro Giuffrè
@@ -397,7 +399,7 @@ j2024_optimizing_llm:
   venue: Liver International
   published_url: https://doi.org/10.1111/liv.15974
 
-j2024_validation_ehr_ml:
+j2024_7_validation_ehr_ml:
   title: "Validation of an Electronic Health Record–Based Machine Learning Model Compared With Clinical Risk Scores for Gastrointestinal Bleeding"
   authors:
     - Dennis Shung
@@ -571,7 +573,7 @@ j2026_4_ELM:
   published_url: https://doi.org/10.1016/j.jhep.2026.06.032
 
 
-j2026_3_flow_barycenter:
+j2026_5_flow_barycenter:
   title: "A Particle-Flow Algorithm for Free-Support Wasserstein Barycenters"
   authors:
     - me
@@ -582,7 +584,7 @@ j2026_3_flow_barycenter:
   preprint: https://doi.org/10.48550/arXiv.2509.11435
   github: https://github.com/kisungyou/ParticleFlowBarycenter
   
-j2026_4_wasserstein_median_uniqueness:
+j2026_6_wasserstein_median_uniqueness:
   title: "Uniqueness of Wasserstein medians under compatible transport"
   authors:
     - me
