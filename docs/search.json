@@ -165,7 +165,7 @@
     "href": "index.html",
     "title": "Kisung You",
     "section": "",
-    "text": "Welcome!\nI am an assistant professor in the Department of Mathematics at Baruch College and at The Graduate Center, both part of the City University of New York. I am also a research affiliate in the Department of Psychiatry at Yale University. My research draws on statistics, differential geometry, and computational mathematics to develop novel methodology for complex scientific problems, with a particular, though not exclusive, emphasis on biomedical data analysis. I am especially interested in high-performance scientific computing and in developing reliable, reusable computational tools, with code shared when appropriate to support transparency and reproducibility.\n\n📰 News\n\n\n\n\n\n2026/12/01\n\n\nNew article: A Particle-Flow Algorithm for Free-Support Wasserstein Barycenters is published in Journal of Computational and Graphical Statistics.\n\n\n\n\n2026/12/01\n\n\nNew article: Uniqueness of Wasserstein medians under compatible transport is published in Statistics & Probability Letters.\n\n\n\n\n2026/07/09\n\n\nNew article: Validation of a pan-ELastography Machine-learning (ELM) score to predict clinically significant portal hypertension in compensated advanced chronic liver disease is published in Journal of Hepatology.\n\n\n\n\n\n\n\n📍 You can find me around NYC:\n\n\n\n\n Last updated on December 02, 2026"
+    "text": "Welcome!\nI am an assistant professor in the Department of Mathematics at Baruch College and at The Graduate Center, both part of the City University of New York. I am also a research affiliate in the Department of Psychiatry at Yale University. My research draws on statistics, differential geometry, and computational mathematics to develop novel methodology for complex scientific problems. I am especially interested in high-performance scientific computing and in developing reliable, reusable computational tools, with code shared when appropriate to support transparency and reproducibility.\n\n📰 News\n\n\n\n\n\n2026/12/01\n\n\nNew article: A Particle-Flow Algorithm for Free-Support Wasserstein Barycenters is published in Journal of Computational and Graphical Statistics.\n\n\n\n\n2026/12/01\n\n\nNew article: Uniqueness of Wasserstein medians under compatible transport is published in Statistics & Probability Letters.\n\n\n\n\n2026/07/09\n\n\nNew article: Validation of a pan-ELastography Machine-learning (ELM) score to predict clinically significant portal hypertension in compensated advanced chronic liver disease is published in Journal of Hepatology.\n\n\n\n\n\n\n\n📍 You can find me around NYC:\n\n\n\n\n Last updated on December 03, 2026"
   },
   {
     "objectID": "teaching.html",
@@ -177,9 +177,72 @@
   {
     "objectID": "publication.html",
     "href": "publication.html",
-    "title": "Publication",
+    "title": "Publications",
     "section": "",
-    "text": "Publication\n\nIn the Links column,  denotes the publisher’s webpage,  links to the preprint server, and  is the code repository.\n\n\n\n\n\n\n\n  \n    \n      \n    \n        \n        \n        \n        \n        \n        \n        \n        \n    \n    \n   \n    \n      \n  \n        \n    \n    \n  \n        \n    \n    \n  \n        \n    \n      \n  \n        \n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n\n            \n                \n                \n            \n        \n    \n\n\n        Loading ITables v2.7.1 from the internet...\n        (need help?)"
+    "text": "Search publications\n    \n    \n  \n  \n     Preprint\n     Code"
+  },
+  {
+    "objectID": "publication.html#publications-2026",
+    "href": "publication.html#publications-2026",
+    "title": "Publications",
+    "section": "2026",
+    "text": "2026\n\nValidation of a pan-ELastography Machine-learning (ELM) score to predict clinically significant portal hypertension in compensated advanced chronic liver disease\nJournal of Hepatology\nMauro Giuffrè, Simone Kresevic, Federico Ravaioli, Romanas Zykus, Pierre-Emmanuel Rautou, Laure Elkrief, Luigi Colecchia, Sandro Kukic, Mislav Barisic-Jaman, Ivica Grgurevic, Horia Stefanescu, Masashi Hirooka, Mirella Fraquelli, Matteo Rosselli, Pik Eu Jason Chang, Lory Crocè, Milos Ajcevic, Fabio Piscaglia, Thomas Reiberger, Elba Llop, Sebastian Mueller, Yuly Mendoza, Ángela Puente, José Ignacio Fortea, Sang Gyun Kim, Kisung You, Giovanni Marasco, Francesco Azzaroli, Annalisa Berzigotti, Dennis Shung, Antonio Colecchia, Elton Dajti, A study by the Baveno Cooperation: an EASL Consortium, Study group\n\n\nUniqueness of Wasserstein medians under compatible transport\nStatistics & Probability Letters\nKisung You, Mauro Giuffrè\n\n\n\nGeometric medians on product manifolds\nJournal of Multivariate Analysis\nJiewon Park, Kisung You\n\n\n\nA Particle-Flow Algorithm for Free-Support Wasserstein Barycenters\nJournal of Computational and Graphical Statistics\nKisung You\n\n\n\nAntiplatelet Resumption Timing in Post-Percutaneous Coronary Intervention Gastrointestinal Bleeding\nAlimentary Pharmacology & Therapeutics\nDarrick Li, Yuan Pu, Yihang Liu, Kisung You, Michael Nanna, Alyssa Harris, Joseph Sung, Loren Laine, Dennis Shung\n\n\nLearning over von Mises-Fisher Distributions via a Wasserstein-like Geometry\nStatistics and Computing\nKisung You, Dennis Shung, Mauro Giuffrè\n\n\n\nConstant Metric Scaling in Riemannian Computation\nTechnical report\nKisung You"
+  },
+  {
+    "objectID": "publication.html#publications-2025",
+    "href": "publication.html#publications-2025",
+    "title": "Publications",
+    "section": "2025",
+    "text": "2025\n\nUsability and adoption in a randomized trial of GutGPT a GenAI tool for gastrointestinal bleeding\nnpj Digital Medicine\nSunny Chung, Mauro Giuffrè, Niroop Rajashekar, Yuan Pu, Yeo Eun Shin, Simone Kresevic, Colleen Chan, Shinpei Nakamura-Sakai, Kisung You, Theo Saarinen, Allen Hsiao, Ambrose Wong, Leigh Evans, Terika McCall, Rene Kizilcec, Jasjeet Sekhon, Loren Laine, Dennis Shung\n\n\nScalable geometric learning with correlation-based functional brain networks\nScientific Reports\nKisung You, Yelim Lee, Hae-Jeong Park\n\n\n\nExpert of Experts Verification and Alignment (EVAL) Framework for Large Language Models Safety in Gastroenterology\nnpj Digital Medicine\nMauro Giuffrè, Kisung You, Ziteng Pang, Simone Kresevic, Sunny Chung, Ryan Chen, Youngmin Ko, Colleen Chan, Theo Saarinen, Milos Ajcevic, Lory Crocè, Guadalupe Garsia-Tsao, Ian Gralnek, Joseph Sung, Alan Barkun, Loren Laine, Jasjeet Sekhon, Bradly Stadie, Dennis Shung\n\n\nOn the Wasserstein median of probability measures\nJournal of Computational and Graphical Statistics\nKisung You, Dennis Shung, Mauro Giuffrè\n\n\n\nSemantics at an Angle: When Cosine Similarity Works Until It Doesn't\nTechnical report\nKisung You"
+  },
+  {
+    "objectID": "publication.html#publications-2024",
+    "href": "publication.html#publications-2024",
+    "title": "Publications",
+    "section": "2024",
+    "text": "2024\n\nSystematic review: The use of large language models as medical chatbots in digestive diseases\nAlimentary Pharmacology & Therapeutics\nMauro Giuffrè, Simone Kresevic, Kisung You, Johannes Dupont, Jack Huebner, Alyssa Grimshaw, Dennis Shung\n\n\nBayesian Optimal Two-sample Tests for High-dimensional Gaussian Populations\nBayesian Analysis\nKyoungjae Lee, Kisung You, Lizhen Lin\n\n\n\nAdoption of a gastroenterology hospitalist model and the impact on inpatient endoscopic practice volume: a controlled interrupted time-series analysis\niGIE\nDennis Shung, Darrick Li, Kisung You, Kenneth Hung, Loren Laine, Michelle Hughes\n\n\nDetection of Gastrointestinal Bleeding with Large Language Models to Aid Quality Improvement and Appropriate Reimbursement\nGastroenterology\nNeil Zheng, Vipina Keloth, Kisung You, Daniel Kats, Darrick Li, Ohm Deshpande, Hamita Sachar, Hua Xu, Loren Laine, Dennis Shung\n\n\nPredicting response to non-selective beta-blockers with liver–spleen stiffness and heart rate in patients with liver cirrhosis and high-risk varices\nHepatology International\nMauro Giuffrè, Johannes Dupont, Alessia Visintin, Flora Masutti, Fabio Monica, Kisung You, Dennis Shung, Lory Crocè, The NSBB-Elasto-Response-Prediction Group\n\n\nOptimizing large language models in digestive disease: strategies and challenges to improve clinical outcomes\nLiver International\nMauro Giuffrè, Simone Kresevic, Nicola Pugliese, Kisung You, Dennis Shung\n\n\nValidation of an Electronic Health Record–Based Machine Learning Model Compared With Clinical Risk Scores for Gastrointestinal Bleeding\nGastroenterology\nDennis Shung, Colleen Chan, Kisung You, Shinpei Nakamura, Theo Saarinen, Neil Zheng, Michael Simonov, Darrick Li, Cynthia Tsay, Yuki Kawamura, Matthew Shen, Allen Hsiao, Jasjeet Sekhon, Loren Laine\n\n\nHuman-Algorithmic Interaction Using a Large Language Model-Augmented Artificial Intelligence Clinical Decision Support System\nCHI Conference on Human Factors in Computing Systems\nNiroop Rajashekar, Yeo Eun Shin, Yuan Pu, Sunny Chung, Kisung You, Mauro Giuffrè, Colleen Chan, Theo Saarinen, Allen Hsiao, Jasjeet Sekhon, Ambrose Wong, Leigh Evans, Rene Kizilcec, Loren Laine, Terika McCall, Dennis Shung"
+  },
+  {
+    "objectID": "publication.html#publications-2023",
+    "href": "publication.html#publications-2023",
+    "title": "Publications",
+    "section": "2023",
+    "text": "2023\n\nSingle-cell analysis reveals inflammatory interactions driving macular degeneration\nNature Communications\nManik Kuchroo, Marcello DiStasio, Eric Song, Eda Calapkulu, Le Zhang, Maryam Ige, Amar Sheth, Abdelilah Majdoubi, Madhvi Menon, Alexander Tong, Abhinav Godavarthi, Yu Xing, Scott Gigante, Holly Steach, Jessie Huang, Guillaume Huguet, Janhavi Narain, Kisung You, George Mourgkos, Rahul Dhodapkar, Matthew Hirn, Bastian Rieck, Guy Wolf, Smita Krishnaswamy, Brian Hafler\n\n\nEvaluating ChatGPT in Medical Contexts: The Imperative to Guard Against Hallucinations and Partial Accuracies\nClinical Gastroenterology and Hepatology\nMauro Giuffrè, Kisung You, Dennis Shung\n\n\nOn the Spherical Laplace Distribution\nInternational Conference on Information Fusion (FUSION)\nKisung You, Dennis Shung\n\n\n\nAssessing the Usability of GutGPT: A Simulation Study of an AI Clinical Decision Support System for Gastrointestinal Bleeding Risk\nMachine Learning for Health (ML4H) Symposium\nColleen Chan, Kisung You, Sunny Chung, Mauro Giuffrè, Theo Saarinen, Niroop Rajashekar, Yuan Pu, Yeo Eun Shin, Loren Laine, Ambrose Wong, Rene Kizilcec, Jasjeet Sekhon, Dennis Shung\n\n\n\nPCA, SVD, and Centering of Data\nTechnical report\nDonggun Kim, Kisung You"
+  },
+  {
+    "objectID": "publication.html#publications-2022",
+    "href": "publication.html#publications-2022",
+    "title": "Publications",
+    "section": "2022",
+    "text": "2022\n\nParameter estimation and model-based clustering with spherical normal distribution on the unit hypersphere\nComputational Statistics and Data Analysis\nKisung You, Changhee Suh\n\n\n\nRdimtools: An R package for Dimension Reduction and Intrinsic Dimension Estimation\nSoftware Impacts\nKisung You, Dennis Shung\n\n\n\nLearning Subspaces of Different Dimensions\nJournal of Computational and Graphical Statistics\nBrian St. Thomas, Kisung You, Lizhen Lin, Lek-Heng Lim, Sayan Mukherjee\n\n\n\nGeometric learning of functional brain network on the correlation manifold\nScientific Reports\nKisung You, Hae-Jeong Park\n\n\n\nNetwork Distance Based on Laplacian Flows on Graphs\nIEEE International Conference on Big Data (Big Data)\nDianbin Bao, Kisung You, Lizhen Lin\n\n\n\nComparing multiple latent space embeddings using topological analysis\nTechnical report\nKisung You, Ilmun Kim, Ick Hoon Jin, Minjeong Jeon, Dennis Shung"
+  },
+  {
+    "objectID": "publication.html#publications-2021",
+    "href": "publication.html#publications-2021",
+    "title": "Publications",
+    "section": "2021",
+    "text": "2021\n\nRe-visiting Riemannian geometry of symmetric positive definite matrices for the analysis of functional connectivity\nNeuroImage\nKisung You, Hae-Jeong Park\n\n\n\nShape-Preserving Dimensionality Reduction : An Algorithm and Measures of Topological Equivalence\nTechnical report\nByeongsu Yu, Kisung You"
+  },
+  {
+    "objectID": "publication.html#publications-2020",
+    "href": "publication.html#publications-2020",
+    "title": "Publications",
+    "section": "2020",
+    "text": "2020\n\nData transforming augmentation for heteroscedastic models\nJournal of Computational and Graphical Statistics\nHyungsuk Tak, Kisung You, Sujit K. Ghosh, Bingyue Su, Joseph Kelly"
+  },
+  {
+    "objectID": "publication.html#publications-2019",
+    "href": "publication.html#publications-2019",
+    "title": "Publications",
+    "section": "2019",
+    "text": "2019\n\nVolume change pattern of decompression of mandibular odontogenic keratocyst\nMaxillofacial Plastic and Reconstructive Surgery\nJin Hoo Park, Eun-Jung Kwak, Kisung You, Young-Soo Jung, Hwi-Dong Jung"
+  },
+  {
+    "objectID": "publication.html#publications-2016",
+    "href": "publication.html#publications-2016",
+    "title": "Publications",
+    "section": "2016",
+    "text": "2016\n\nVision-based detection of loosened bolts using the Hough transform and support vector machines\nAutomation in Construction\nYoung-Jin Cha, Kisung You, Wooram Choi"
   },
   {
     "objectID": "Blog/blog_006_StatisticalComputingAI.html",

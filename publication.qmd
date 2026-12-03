@@ -1,394 +1,191 @@
 ---
-pagetitle: "Publications"
-title: " "
+title: "Publications"
 echo: false
 jupyter: python3
 freeze: false
 section-divs: true
-toc: false
+toc: true
+toc-depth: 2
 toc-location: right
-toc-expand: true
-toc-title: " "
-execute:
-  cache: false
+toc-title: "Years"
+anchor-sections: false
 ---
 
-# Publication
-
-<style>
-
-.publication-search {
-  width: 100%;
-  margin-bottom: 1.2rem;
-}
-
-#pub-search {
-  width: 100%;
-  padding: 0.6rem 0.9rem;
-  border-radius: 10px;
-  border: 1px solid #d0d7de;
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.15s ease;
-  box-sizing: border-box;
-}
-
-#pub-search:focus {
-  border-color: #0969da;
-}
-
-</style>
-
-```{python}
-#| label: install-packages
-#| echo: false
-#| results: "hide"
-#| warning: false
-#| message: false
-
-import importlib
-import subprocess
-import sys
-
-def ensure(import_name, pip_name=None):
-    pip_name = pip_name or import_name
-    try:
-        return importlib.import_module(import_name)
-    except ModuleNotFoundError:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", pip_name])
-        return importlib.import_module(import_name)
-
-pd = ensure("pandas")
-yaml = ensure("yaml", "pyyaml")
-itables = ensure("itables")
+```{=html}
+<div class="publication-tools">
+  <div class="publication-search" hidden>
+    <label class="visually-hidden" for="pub-search">Search publications</label>
+    <i class="bi bi-search" aria-hidden="true"></i>
+    <input class="form-control" id="pub-search" type="search" placeholder="Search publications">
+  </div>
+  <div class="publication-legend">
+    <span><i class="bi bi-journal-text" aria-hidden="true"></i> Preprint</span>
+    <span><i class="bi bi-github" aria-hidden="true"></i> Code</span>
+  </div>
+</div>
+<p class="publication-status" id="publication-status" role="status"></p>
 ```
 
 ```{python}
-#| label: load-data-and-build-table
-#| echo: false
-#| warning: false
-#| message: false
+#| label: render-publication-panels
+#| output: asis
 
-from datetime import date
+from collections import defaultdict
 from html import escape
+import re
+
 from IPython.display import Markdown, display
-from itables import show
-from itables import options as opt
+import yaml
 
-# ------------------------------------------------------------
-# Load centralized author URLs
-# ------------------------------------------------------------
-with open("list_authors.yaml", "r") as f:
-    author_yaml = yaml.safe_load(f) or {}
+with open("list_authors.yaml", encoding="utf-8") as author_file:
+    author_urls = (yaml.safe_load(author_file) or {}).get("author_urls", {})
 
-centralized_author_urls = author_yaml.get("author_urls", {})
+with open("list_publication.yaml", encoding="utf-8") as publication_file:
+    publications = yaml.safe_load(publication_file) or {}
 
-# ------------------------------------------------------------
-# Expected publication types:
-#   - journal
-#   - conference
-#   - preprint
-#   - technical
-# ------------------------------------------------------------
-with open("list_publication.yaml", "r") as f:
-    yaml_data = yaml.safe_load(f) or {}
+publication_types = {
+    "journal": "Journal article",
+    "conference": "Conference paper",
+    "technical": "Technical report",
+    "preprint": "Preprint",
+}
+type_order = {kind: i for i, kind in enumerate(publication_types)}
+sequenced_key = re.compile(r"^[jc]\d{4}_(\d+)(?:_|$)")
 
-# ------------------------------------------------------------
-# Small helpers
-# ------------------------------------------------------------
-def normalize_url(value):
-    if value is None:
-        return None
-    value = str(value).strip()
-    return value if value else None
+resource_links = (
+    ("preprint", "Preprint", "bi-journal-text"),
+    ("github", "Code", "bi-github"),
+)
+
 
 def display_author(name):
     if name == "me":
-        return "<strong>KY</strong>"
-    safe_name = escape(str(name))
-    url = centralized_author_urls.get(name)
+        return "<strong>Kisung You</strong>"
+
+    safe_name = escape(name)
+    url = author_urls.get(name)
     if url:
         return (
-            f"<a href='{escape(url, quote=True)}' target='_blank' "
-            f"rel='noopener noreferrer'>{safe_name}</a>"
+            f'<a href="{escape(url)}" target="_blank" '
+            f'rel="noopener noreferrer">{safe_name}</a>'
         )
     return safe_name
 
-def readable_authors(authors):
-    vals = [display_author(a) for a in authors]
-    if len(vals) == 0:
-        return ""
-    if len(vals) == 1:
-        return vals[0]
-    if len(vals) == 2:
-        return f"{vals[0]} and {vals[1]}"
-    return f"{', '.join(vals[:-1])}, and {vals[-1]}"
 
-def type_badge(flag):
-    mapping = {
-        "journal": ("Journal", "#0d6efd"),
-        "conference": ("Conference", "#198754"),
-        "preprint": ("Preprint", "#fd7e14"),
-        "technical": ("Dormant", "#6f42c1"),
-    }
-    label, color = mapping.get(flag, (str(flag).title(), "#6c757d"))
-    return (
-        f"<span style='display:inline-block; padding:0.20rem 0.55rem; "
-        f"border-radius:999px; font-size:0.80rem; font-weight:600; "
-        f"color:white; background:{color};'>{label}</span>"
-    )
-
-def type_sort_value(flag):
-    order = {"journal": 1, "conference": 2, "preprint": 3, "technical": 4}
-    return order.get(flag, 99)
-
-def icon_link(url, label, icon_class):
-    url = normalize_url(url)
-    if not url:
-        return ""
-    return (
-        f"<a href='{escape(url, quote=True)}' target='_blank' "
-        f"rel='noopener noreferrer' title='{escape(label, quote=True)}' "
-        f"style='margin-right:0.55rem; text-decoration:none; font-size:1.05rem;'>"
-        f"<i class='{icon_class}' aria-label='{escape(label, quote=True)}'></i>"
-        f"</a>"
-    )
-
-def build_work_cell(item):
-    title = escape(item.get("title", ""))
-    authors = readable_authors(item.get("authors", []))
-    venue = item.get("venue")
-    flag = str(item.get("flag", "")).strip().lower()
-
-    title_html = f"<span style='font-weight:700;'>{title}</span>"
-
-    blocks = []
-    blocks.append(
-        f"<div style='line-height:1.35; margin-bottom:0.18rem;'>{title_html}</div>"
-    )
-
-    if authors:
-        blocks.append(
-            f"<div style='line-height:1.40; margin-bottom:0.18rem;'>{authors}</div>"
+def render_publication(kind, item):
+    publication_type = publication_types.get(kind, "")
+    title = escape((item.get("title") or "Untitled").strip())
+    preprint_url = (item.get("preprint") or "").strip()
+    publisher_url = (item.get("published_url") or "").strip()
+    title_url = preprint_url if kind == "technical" else publisher_url or preprint_url
+    title_html = title
+    if title_url:
+        title_html = (
+            f'<a href="{escape(title_url)}" target="_blank" '
+            f'rel="noopener noreferrer">{title}</a>'
         )
+    venue = escape((item.get("venue") or publication_type).strip())
+    authors = ", ".join(display_author(name) for name in (item.get("authors") or []))
+    links = []
+    for field, label, icon in resource_links:
+        url = (item.get(field) or "").strip()
+        if url:
+            links.append(
+                f'<a class="publication-icon-link" href="{escape(url)}" target="_blank" '
+                f'rel="noopener noreferrer" title="{label}" aria-label="{label} for {title}">'
+                f'<i class="bi {icon}" aria-hidden="true"></i></a>'
+            )
 
-    if flag in ("journal", "conference") and venue:
-        blocks.append(
-            f"<div style='line-height:1.35; color:#666;'><em>{escape(str(venue))}</em></div>"
-        )
-
-    return "".join(blocks)
-
-
-def build_links_cell(item):
-    links = [
-        icon_link(item.get("published_url"), "Publisher", "bi bi-box-arrow-up-right"),
-        icon_link(item.get("preprint"), "Preprint", "bi bi-journal-text"),
-        icon_link(item.get("github"), "Code", "bi bi-github"),
+    lines = [
+        f'<article class="publication-entry" data-publication-type="{publication_type}">',
+        f'<h3 class="publication-title">{title_html}</h3>',
     ]
-    links = [x for x in links if x]
+    if venue:
+        lines.append(f'<p class="publication-venue">{venue}</p>')
+    if authors:
+        lines.append(f'<p class="publication-authors">{authors}</p>')
+    if links:
+        lines.append(f'<div class="publication-links">{"".join(links)}</div>')
+    lines.append('</article>')
+    return "\n".join(lines)
 
-    if not links:
-        return "<span style='color:#aaa;'>—</span>"
-    return "".join(links)
 
+by_year = defaultdict(list)
+for key, item in publications.items():
+    raw_year = str(item.get("year") or "").strip()
+    year = int(raw_year) if raw_year.isdecimal() else None
+    kind = (item.get("flag") or "").strip().lower()
+    match = sequenced_key.match(key)
+    sequence = int(match[1]) if match else -1
+    by_year[year].append((kind, sequence, item))
 
-# ------------------------------------------------------------
-# Build rows
-# ------------------------------------------------------------
-rows = []
-n_journal = 0
-n_conference = 0
-n_preprint = 0
-n_technical = 0
-
-for _, item in yaml_data.items():
-    flag = str(item.get("flag", "")).strip().lower()
-    raw_year = item.get("year", "")
-    year = "" if flag == "preprint" else raw_year
-
-    if flag == "journal":
-        n_journal += 1
-    elif flag == "conference":
-        n_conference += 1
-    elif flag == "preprint":
-        n_preprint += 1
-    elif flag == "technical":
-        n_technical += 1
-
-    rows.append(
-        {
-            "Year": year,
-            "Type": type_badge(flag),
-            "Work": build_work_cell(item),
-            "Links": build_links_cell(item),
-            "_type_sort": type_sort_value(flag),
-        }
+sections = []
+for year in sorted(by_year, key=lambda year: year or 0, reverse=True):
+    heading_id = f"publications-{year or 'undated'}"
+    sections.append(f'## {year or "Undated"} {{#{heading_id} .publication-year}}')
+    entries = sorted(
+        by_year[year],
+        key=lambda entry: (type_order.get(entry[0], len(type_order)), -entry[1]),
     )
+    entries_html = "\n".join(render_publication(kind, item) for kind, _, item in entries)
+    sections.append(f"```{{=html}}\n{entries_html}\n```")
 
-df = pd.DataFrame(rows)
-
-if not df.empty:
-    df = df.sort_values(
-        by=["Year", "_type_sort", "Work"],
-        ascending=[False, True, True]
-    ).reset_index(drop=True)
-
-display_df = df[["Year", "Type", "Work", "Links"]] if not df.empty else pd.DataFrame(
-    columns=["Year", "Type", "Work", "Links"]
-)
+display(Markdown("\n\n".join(sections) or "No publications listed."))
 ```
 
-```{python}
-#| label: publication-summary-line
-#| echo: false
-#| output: asis
-
-today_str = date.today().strftime("%B %d, %Y")
-total_count = n_journal + n_conference + n_preprint + n_technical
-
-journal_text = (
-
-    f"<span style='color:#0d6efd; font-weight:600;'>"
-
-    f"{n_journal} journal {'article' if n_journal == 1 else 'articles'}"
-
-    f"</span>"
-
-)
-
-conference_text = (
-
-    f"<span style='color:#198754; font-weight:600;'>"
-
-    f"{n_conference} conference {'paper' if n_conference == 1 else 'papers'}"
-
-    f"</span>"
-
-)
-
-preprint_text = (
-    f"<span style='color:#fd7e14; font-weight:600;'>"
-    f"{n_preprint} {'submitted preprint' if n_preprint == 1 else 'submitted preprints'}"
-    f"</span>"
-)
-
-technical_text = (
-    f"<span style='color:#6f42c1; font-weight:600;'>"
-    f"{n_technical} {'archived technical report' if n_technical == 1 else 'archived technical reports'}"
-    f"</span>"
-)
-
-msg = (
-  "In the Links column, "
-
-  "<i class='bi bi-box-arrow-up-right'></i> denotes the publisher’s webpage, "
-
-  "<i class='bi bi-journal-text'></i> links to the preprint server, and "
-
-  "<i class='bi bi-github'></i> is the code repository."
-)
-
-msg_count = (
-
-    f"As of {today_str}, there are "
-
-    f"{journal_text}, "
-
-    f"{conference_text}, "
-
-    f"{preprint_text}, and "
-
-    f"{technical_text}. "
-
-    "In the Links column, "
-
-    "<i class='bi bi-box-arrow-up-right'></i> denotes the publisher’s webpage, "
-
-    "<i class='bi bi-journal-text'></i> links to the preprint server, and "
-
-    "<i class='bi bi-github'></i> is the code repository."
-
-)
-
-display(Markdown(msg))
-```
-
-<div class="publication-search">
-<input id="pub-search" type="text" placeholder="Search publications..." />
-</div>
-
-```{python}
-#| label: publication-interactive-table
-#| echo: false
-#| warning: false
-#| message: false
-
-# Global DataTables / itables options
-opt.classes = "display compact"
-opt.pageLength = len(display_df) if len(display_df) > 0 else 25
-opt.lengthMenu = [len(display_df)] if len(display_df) > 0 else [25]
-opt.searching = True
-opt.ordering = True
-opt.info = False
-opt.paging = False
-opt.autoWidth = False
-opt.responsive = True
-
-show(
-    display_df,
-    allow_html=True,
-    escape=False,
-    order=[[0, "desc"], [1, "asc"]],
-    dom="tip",
-    language={
-        "search": "",
-        "searchPlaceholder": "Search publications..."
-    },
-    columnDefs=[
-        {
-            "targets": 0,
-            "width": "8%",
-            "className": "dt-center"
-        },
-        {
-            "targets": 1,
-            "width": "12%",
-            "className": "dt-center"
-        },
-        {
-            "targets": 2,
-            "width": "65%",
-            "className": "dt-left"
-        },
-        {
-            "targets": 3,
-            "width": "15%",
-            "className": "dt-center",
-            "orderable": False,
-            "searchable": False
-        },
-    ],
-)
-```
-
+```{=html}
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const input = document.getElementById("pub-search");
+document.addEventListener("DOMContentLoaded", () => {
+  const search = document.getElementById("pub-search");
+  const status = document.getElementById("publication-status");
+  const normalize = (text) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+  const panels = Array.from(document.querySelectorAll("section.publication-year"), (panel) => {
+    const year = panel.querySelector("h2").textContent;
+    const entries = Array.from(panel.querySelectorAll(".publication-entry"), (entry) => ({
+      entry,
+      text: normalize(`${year} ${entry.dataset.publicationType} ${entry.textContent}`),
+    }));
+    return { panel, entries };
+  });
 
-  const interval = setInterval(() => {
-    const table = document.querySelector("table.dataTable");
+  if (panels.length === 0) return;
 
-    if (!table) return;
-    if (!$.fn.dataTable.isDataTable(table)) return;
+  function filterPublications() {
+    const query = normalize(search.value);
+    const terms = query.split(/\s+/);
+    let matches = 0;
 
-    const dt = $(table).DataTable();
+    for (const { panel, entries } of panels) {
+      let panelMatches = 0;
+      for (const { entry, text } of entries) {
+        const visible = terms.every((term) => text.includes(term));
+        entry.hidden = !visible;
+        if (visible) panelMatches++;
+      }
+      panel.hidden = panelMatches === 0;
+      matches += panelMatches;
+    }
 
-    input.addEventListener("keyup", function () {
-      dt.search(this.value).draw();
-    });
+    for (const navigation of document.querySelectorAll("#TOC, #quarto-toc-toggle")) {
+      navigation.hidden = matches === 0;
+      for (const link of navigation.querySelectorAll('a[href^="#publications-"]')) {
+        const panel = document.getElementById(link.hash.slice(1));
+        link.closest("li").hidden = panel.hidden;
+      }
+    }
 
-    clearInterval(interval);
-  }, 200);
+    status.textContent = "";
+    if (query && matches === 0) {
+      status.textContent = "No publications match your search.";
+    } else if (query) {
+      status.textContent = `${matches} ${matches === 1 ? "publication" : "publications"} found.`;
+    }
+  }
+
+  search.setAttribute("aria-controls", panels.map(({ panel }) => panel.id).join(" "));
+  search.addEventListener("input", filterPublications);
+  search.closest(".publication-search").hidden = false;
+  filterPublications();
 });
 </script>
+```

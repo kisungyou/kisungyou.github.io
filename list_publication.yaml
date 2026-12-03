@@ -8,118 +8,6 @@
 # ---------------------------------------------------------------
 # preprint
 # ---------------------------------------------------------------
-hkep:
-  title: "Heat-Kernel Entropy Profiles and Geometric Effective Sample Size for Weighted Measures on Manifolds"
-  authors:
-    - me
-  year: 2026
-  preprint: https://doi.org/10.48550/arXiv.2607.06696
-  flag: preprint
-  
-gid:
-  title: "Geometric Information Decomposition for Weighted Empirical Measures on the Sphere"
-  authors:
-    - me
-  year: 2026
-  preprint: https://doi.org/10.48550/arXiv.2607.02943
-  flag: preprint
-
-direct_median:
-  title: "Fast Computation of Free-Support Wasserstein Medians"
-  authors:
-    - me
-    - Mauro Giuffrè
-    - Dennis Shung
-  year: 2026
-  preprint: http://arxiv.org/abs/2606.19148
-  flag: preprint
-    
-  
-barycentric_projection_manifolds:
-  title: "Barycentric Projections of Optimal Transport Plans on Riemannian Manifolds"
-  authors:
-    - me
-  year: 2026
-  preprint: https://arxiv.org/abs/2606.07926
-  flag: preprint
-
-density_evolution:
-  title: "Density Evolution: A Multiscale View of Density Estimation"
-  authors:
-    - me
-  year: 2026
-  preprint: https://arxiv.org/abs/2606.00233
-  flag: preprint
-  
-mom_pca:
-  title: "Scale-Calibrated Median-of-Means for Robust Distributed Principal Component Analysis"
-  authors:
-    - me
-  year: 2026
-  preprint: https://doi.org/10.48550/arXiv.2605.20681
-  flag: preprint
-  
-scale_selection_median:
-  title: "Scale selection for geometric medians on product manifolds"
-  authors:
-    - me
-  year: 2026
-  preprint: https://doi.org/10.48550/arXiv.2605.08001
-  flag: preprint
-  
-mcmc_intrinsic_ess:
-  title: "Intrinsic effective sample size for manifold-valued Markov chain Monte Carlo via kernel discrepancy
-"
-  authors:
-    - me
-  year: 2026
-  preprint: https://doi.org/10.48550/arXiv.2605.03266
-  flag: preprint
-
-hwn_profile_likelihood:
-  title: "Profile Likelihood Inference for Anisotropic Hyperbolic Wrapped Normal Models on Hyperbolic Space
-  "
-  authors:
-    - me
-  year: 2026
-  preprint: https://doi.org/10.48550/arXiv.2605.00363
-  flag: preprint
-  
-
-
-quotient_based_posterior_lsm:
-  title: "Quotient-Based Posterior Analysis for Euclidean Latent Space Models"
-  authors:
-    - me
-    - Mauro Giuffrè
-  year: 2026
-  preprint: https://arxiv.org/abs/2604.02739
-  flag: preprint
-
-heterogeneity_wasserstein:
-  title: "On Heterogeneity in Wasserstein Space"
-  authors:
-    - me
-  year: 2026
-  preprint: https://arxiv.org/abs/2603.14815
-  flag: preprint
-
-
-
-
-riemannian_gaussian_hyperbolic:
-  title: "Finite Mixture Modeling with Riemannian Gaussian Distributions on Hyperbolic Space"
-  authors:
-    - me
-  year: 2026
-  preprint: http://arxiv.org/abs/2604.24895
-  flag: preprint
-
-
-  
-
-
-
 
 # ---------------------------------------------------------------
 # technical reports
@@ -695,7 +583,7 @@ j2026_3_flow_barycenter:
   github: https://github.com/kisungyou/ParticleFlowBarycenter
   
 j2026_4_wasserstein_median_uniqueness:
-  title: "A Particle-Flow Algorithm for Free-Support Wasserstein Barycenters"
+  title: "Uniqueness of Wasserstein medians under compatible transport"
   authors:
     - me
     - Mauro Giuffrè

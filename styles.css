@@ -1,17 +1,27 @@
 /* css styles */
 
-/* Custom Fonts */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&display=swap');
 
-body {
-    font-family: 'IBM Plex Sans', sans-serif;
+:root {
+    --cuny-blue: #0033A1;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    /*font-family: 'Nanum Gothic', sans-serif;*/
-    font-family: 'IBM Plex Sans', sans-serif;
+:root, [data-bs-theme="light"] {
+    --bs-font-sans-serif: "Libre Franklin", Helvetica, Arial, sans-serif;
+    --bs-body-font-family: var(--bs-font-sans-serif);
+    --mermaid-font-family: var(--bs-font-sans-serif);
+}
+
+h1, h2, h3, h4, h5, h6,
+div.quarto-post .metadata,
+.tooltip, .popover,
+:not(pre) > code {
+    font-family: var(--bs-body-font-family);
+}
+
+/* MathJax uses its own serif fonts for typeset equations. */
+.math {
+    font-family: serif;
 }
 
 /* Remove underlines for all links */
@@ -19,13 +29,9 @@ a {
     text-decoration: none;
 }
 
-/* Navbar   Color */
-/* Yale   #00356b */
-/* Yonsei #00205B */
-/* Baruch #05336B */
-/* Average #042E61 */
+/* Navbar in CUNY Blue */
 .navbar {
-    background-color: #042E61; /* Your existing background color */
+    background-color: var(--cuny-blue);
     color: white; /* Text color */
     padding-top: 0.5rem; /* Adjust this value to reduce the top padding */
     padding-bottom: 0.5rem; /* Adjust this value to reduce the bottom padding */
@@ -36,7 +42,6 @@ a {
     font-size: 1rem; /* Optionally, adjust the font size for smaller text */
     /*padding-top: 0.25rem; /* Fine-tune the padding within items */
     /*padding-bottom: 0.25rem; /* Fine-tune the padding within items */
-    font-family: 'IBM Plex Sans', sans-serif;
     padding: 0.25rem 0.5rem;
 }
 
@@ -56,6 +61,164 @@ a:hover {
 /* Active link color (when the link is clicked) */
 a:active {
     color: #ff0000; /* Set your preferred color for active links */
+}
+
+/* Publications */
+.publication-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin: 1rem 0 1.25rem;
+}
+
+.publication-search {
+    position: relative;
+    flex: 1 1 16rem;
+    max-width: 23rem;
+}
+
+.publication-search > .bi {
+    position: absolute;
+    inset-inline-start: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--cuny-blue);
+    pointer-events: none;
+}
+
+.publication-search .form-control {
+    padding-inline-start: 2.35rem;
+}
+
+.publication-search .form-control:focus {
+    border-color: var(--cuny-blue);
+    box-shadow: 0 0 0 0.2rem rgb(0 51 161 / 12%);
+}
+
+.publication-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    color: var(--bs-secondary-color);
+    font-size: 0.875rem;
+}
+
+.publication-legend .bi {
+    color: var(--cuny-blue);
+    margin-inline-end: 0.15rem;
+}
+
+.publication-status {
+    color: var(--bs-secondary-color);
+    font-size: 0.95rem;
+}
+
+.publication-status:empty {
+    margin: 0;
+}
+
+section.publication-year {
+    --publication-border: #dce4f0;
+    --publication-padding: clamp(0.9rem, 2.5vw, 1.4rem);
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--publication-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 8px rgb(0 51 161 / 5%);
+    min-width: 0;
+}
+
+.publication-year > h2 {
+    margin: 0;
+    padding: 0.7rem var(--publication-padding);
+    border-bottom: 1px solid var(--publication-border);
+    border-radius: 0.75rem 0.75rem 0 0;
+    background: #f3f6fc;
+    color: var(--cuny-blue);
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.publication-entry {
+    padding: 0.9rem var(--publication-padding) 1rem;
+    overflow-wrap: anywhere;
+}
+
+.publication-entry:not([hidden]) ~ .publication-entry:not([hidden]) {
+    border-top: 1px solid var(--publication-border);
+}
+
+.publication-entry .publication-title {
+    margin: 0 0 0.22rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.publication-title a {
+    color: var(--cuny-blue);
+    text-underline-offset: 0.15em;
+}
+
+.publication-title a:hover,
+.publication-title a:focus-visible {
+    text-decoration: underline;
+}
+
+.publication-entry .publication-venue,
+.publication-entry .publication-authors {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.publication-entry .publication-venue {
+    color: var(--bs-secondary-color);
+    font-style: italic;
+    margin-bottom: 0.15rem;
+}
+
+.publication-authors a {
+    color: var(--cuny-blue);
+    text-decoration: underline;
+    text-decoration-color: #a3b6dd;
+    text-underline-offset: 0.15em;
+}
+
+.publication-authors a:hover {
+    text-decoration-color: currentColor;
+}
+
+.publication-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.55rem;
+}
+
+.publication-icon-link {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--publication-border);
+    border-radius: 0.4rem;
+    color: var(--cuny-blue);
+}
+
+.publication-icon-link:hover,
+.publication-icon-link:focus-visible {
+    background: #edf3ff;
+    border-color: #a3b6dd;
+    color: var(--cuny-blue);
+    text-decoration: none;
+}
+
+.publication-icon-link:focus-visible {
+    outline: 2px solid var(--cuny-blue);
+    outline-offset: 2px;
 }
 
 /* Hide the main title beneath the main photo */
