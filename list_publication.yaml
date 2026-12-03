@@ -105,13 +105,6 @@ heterogeneity_wasserstein:
   flag: preprint
 
 
-particle_flow_barycenter:
-  title: "A Particle-Flow Algorithm for Free-Support Wasserstein Barycenters"
-  authors:
-    - me
-  year: 2025
-  preprint: https://doi.org/10.48550/arXiv.2509.11435
-  flag: preprint
 
 
 riemannian_gaussian_hyperbolic:
@@ -688,3 +681,26 @@ j2026_4_ELM:
   year: 2026
   venue: Journal of Hepatology
   published_url: https://doi.org/10.1016/j.jhep.2026.06.032
+
+
+j2026_3_flow_barycenter:
+  title: "A Particle-Flow Algorithm for Free-Support Wasserstein Barycenters"
+  authors:
+    - me
+  flag: journal
+  year: 2026
+  venue: Journal of Computational and Graphical Statistics
+  published_url: https://doi.org/10.1080/10618600.2026.2773384
+  preprint: https://doi.org/10.48550/arXiv.2509.11435
+  github: https://github.com/kisungyou/ParticleFlowBarycenter
+  
+j2026_4_wasserstein_median_uniqueness:
+  title: "A Particle-Flow Algorithm for Free-Support Wasserstein Barycenters"
+  authors:
+    - me
+    - Mauro Giuffrè
+  flag: journal
+  year: 2026
+  venue: Statistics & Probability Letters
+  published_url: https://doi.org/10.1016/j.spl.2026.111035
+  github: https://github.com/kisungyou/UniqueWassMedian
