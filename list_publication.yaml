@@ -584,13 +584,13 @@ j2026_5_flow_barycenter:
   preprint: https://doi.org/10.48550/arXiv.2509.11435
   github: https://github.com/kisungyou/ParticleFlowBarycenter
   
-j2026_6_wasserstein_median_uniqueness:
+j2027_1_wasserstein_median_uniqueness:
   title: "Uniqueness of Wasserstein medians under compatible transport"
   authors:
     - me
     - Mauro Giuffrè
   flag: journal
-  year: 2026
+  year: 2027
   venue: Statistics & Probability Letters
   published_url: https://doi.org/10.1016/j.spl.2026.111035
   github: https://github.com/kisungyou/UniqueWassMedian
